@@ -2,7 +2,6 @@
 #![no_main]
 #![no_std]
 
-use cortex_m::delay::Delay;
 use cortex_m_rt::entry;
 use embedded_hal::{
     delay::DelayNs,
@@ -55,8 +54,8 @@ impl Coordinate {
 }
 
 fn random_time_to_wait(rng: &mut Rng) -> u32 {
-    // Random number between 1 and 17;
-    let value = 1 + (rng.random_u8() % 16);
+    // Random number between 5 and 21;
+    let value = 4 + (rng.random_u8() % 16);
 
     value as u32 * LIGHT_TIMER
 }
