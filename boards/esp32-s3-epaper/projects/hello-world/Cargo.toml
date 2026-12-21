@@ -1,0 +1,17 @@
+[package]
+name = "hello-world"
+edition.workspace = true
+version.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "hello-world"
+path = "./src/bin/main.rs"
+
+[dependencies]
+esp-hal.workspace = true
+esp-bootloader-esp-idf.workspace = true
+esp-backtrace.workspace = true
+esp-println.workspace = true
+critical-section.workspace = true
+log.workspace = true

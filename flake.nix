@@ -57,7 +57,6 @@
           default = pkgs.mkShell {
             packages = with pkgs; [
               hostRust
-              pkg-config
               SDL2
             ];
           };
@@ -77,11 +76,9 @@
             packages = with pkgs; [
               espRust
               rust-analyzer
-              rustup
               espflash
+              esp-generate
               probe-rs-tools
-              pkg-config
-              stdenv.cc
             ];
 
           };
