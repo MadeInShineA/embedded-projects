@@ -10,3 +10,4 @@ version = "0.1.0"
 [workspace.dependencies]
 embedded-graphics = "0.8.2"
 embedded-graphics-simulator = "0.8.0"
+embedded-hal = "1.0"

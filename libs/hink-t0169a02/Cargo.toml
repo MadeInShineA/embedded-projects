@@ -1,0 +1,7 @@
+[package]
+name = "hink-t0169a02"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+embedded-hal.workspace = true
