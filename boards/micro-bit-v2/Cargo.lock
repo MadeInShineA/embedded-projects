@@ -328,7 +328,7 @@ checksum = "76afc826de14238e6e8c374ddcc1fa19e374fd8dd986b0d2af0d02377261d83c"
 
 [[package]]
 name = "reaction-time-game"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "cortex-m",
  "cortex-m-rt",

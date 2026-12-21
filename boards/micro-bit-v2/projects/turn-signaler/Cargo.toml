@@ -1,0 +1,11 @@
+[package]
+name = "turn-signaler"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+cortex-m.workspace = true
+cortex-m-rt.workspace = true
+embedded-hal.workspace = true
+microbit-v2.workspace = true
+panic-rtt-target.workspace = true

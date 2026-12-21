@@ -1,0 +1,20 @@
+[workspace]
+resolver = "3"
+members = ["projects/led-roulette", "projects/reaction-time-game", "projects/turn-signaler"]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+
+[workspace.dependencies]
+cortex-m = { version = "0.7.7", features = ["inline-asm", "critical-section-single-core"] }
+cortex-m-rt = "0.7.5"
+embedded-hal = "1.0.0"
+microbit-v2 = "0.16.0"
+panic-rtt-target = "0.2.0"
+rtt-target = "0.6.2"
+
+[profile.release]
+codegen-units = 1
+debug = true
+lto = true

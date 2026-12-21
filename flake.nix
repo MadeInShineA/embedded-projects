@@ -1,5 +1,5 @@
 {
-  description = "Nix shell for rust-embedded projects";
+  description = "Nix shells for rust-embedded projects";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -9,6 +9,11 @@
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    esp-rs-nix = {
+      url = "github:leighleighleigh/esp-rs-nix";
+      flake = false;
+    };
   };
 
   outputs =
@@ -17,6 +22,7 @@
       nixpkgs,
       flake-utils,
       rust-overlay,
+      esp-rs-nix,
     }:
 
     flake-utils.lib.eachDefaultSystem (
@@ -27,27 +33,58 @@
           overlays = [ rust-overlay.overlays.default ];
         };
 
-        rustToolchain = pkgs.rust-bin.stable.latest.default.override {
-          targets = [ "thumbv7em-none-eabihf" ];
-          extensions = [
-            "rust-src"
-            "llvm-tools"
-            "rustfmt"
-            "clippy"
-            "rust-analyzer"
-          ];
+        rustExtensions = [
+          "rust-src"
+          "llvm-tools"
+          "rustfmt"
+          "clippy"
+          "rust-analyzer"
+        ];
+
+        hostRust = pkgs.rust-bin.stable.latest.default.override {
+          extensions = rustExtensions;
         };
+
+        microbitRust = pkgs.rust-bin.stable.latest.default.override {
+          targets = [ "thumbv7em-none-eabihf" ];
+          extensions = rustExtensions;
+        };
+
+        espRust = pkgs.callPackage "${esp-rs-nix}/package.nix" { };
       in
       {
-        devShells.default = pkgs.mkShell {
-          packages = with pkgs; [
-            rustToolchain
+        devShells = {
+          default = pkgs.mkShell {
+            packages = with pkgs; [
+              hostRust
+              pkg-config
+              SDL2
+            ];
+          };
 
-            gdb
-            cargo-binutils
-            probe-rs-tools
-            minicom
-          ];
+          micro-bit = pkgs.mkShell {
+            packages = with pkgs; [
+              microbitRust
+
+              gdb
+              cargo-binutils
+              probe-rs-tools
+              minicom
+            ];
+          };
+
+          esp32-s3-epaper = pkgs.mkShell {
+            packages = with pkgs; [
+              espRust
+              rust-analyzer
+              rustup
+              espflash
+              probe-rs-tools
+              pkg-config
+              stdenv.cc
+            ];
+
+          };
         };
       }
     );
