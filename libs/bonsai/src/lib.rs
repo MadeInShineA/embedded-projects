@@ -1,3 +1,4 @@
+#![no_std]
 use embedded_graphics::{
     Drawable,
     draw_target::DrawTarget,
