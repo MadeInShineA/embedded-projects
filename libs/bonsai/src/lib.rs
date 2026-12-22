@@ -1,3 +1,4 @@
+#![no_std]
 use embedded_graphics::{
     Drawable,
     draw_target::DrawTarget,
@@ -6,6 +7,14 @@ use embedded_graphics::{
     pixelcolor::{Rgb888, RgbColor},
     text::Text,
 };
+
+pub struct Colors<C> {
+    pub trunk: C,
+    pub leaf: C,
+    pub pot: C,
+    pub ground: C,
+    pub background: C,
+}
 
 pub fn draw_hello<D>(display: &mut D) -> Result<(), D::Error>
 where
