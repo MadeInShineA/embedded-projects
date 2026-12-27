@@ -2,6 +2,7 @@
 name = "hello-world"
 edition.workspace = true
 version.workspace = true
+license-file.workspace = true
 rust-version.workspace = true
 
 [dependencies]

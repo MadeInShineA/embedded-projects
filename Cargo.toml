@@ -6,6 +6,7 @@ exclude = ["boards"]
 [workspace.package]
 edition = "2024"
 version = "0.1.0"
+license-file = "LICENSE"
 
 [workspace.dependencies]
 embedded-graphics = "0.8.2"

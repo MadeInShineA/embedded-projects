@@ -5,6 +5,7 @@ members = ["projects/led-roulette", "projects/reaction-time-game", "projects/tur
 [workspace.package]
 edition = "2024"
 version = "0.1.0"
+license-file = "../../LICENSE"
 
 [workspace.dependencies]
 cortex-m = { version = "0.7.7", features = ["inline-asm", "critical-section-single-core"] }
