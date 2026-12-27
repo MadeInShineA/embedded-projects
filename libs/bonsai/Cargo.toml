@@ -2,6 +2,7 @@
 name = "bonsai"
 edition.workspace = true
 version.workspace = true
+license-file.workspace = true
 
 [dependencies]
 embedded-graphics.workspace = true

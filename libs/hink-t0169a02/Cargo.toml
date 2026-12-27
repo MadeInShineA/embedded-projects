@@ -2,6 +2,7 @@
 name = "hink-t0169a02"
 edition.workspace = true
 version.workspace = true
+license-file.workspace = true
 
 [dependencies]
 embedded-hal.workspace = true
