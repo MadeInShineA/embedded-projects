@@ -9,6 +9,7 @@
 
 use esp_backtrace as _;
 use esp_hal::clock::CpuClock;
+use esp_hal::gpio::{Input, InputConfig};
 use esp_hal::main;
 use esp_hal::time::{Duration, Instant};
 use log::info;
@@ -50,11 +51,25 @@ fn main() -> ! {
     let _gpio36 = peripherals.GPIO36;
     let _gpio37 = peripherals.GPIO37;
 
-    loop {
-        info!("Hello world!");
-        let delay_start = Instant::now();
-        while delay_start.elapsed() < Duration::from_millis(500) {}
-    }
+    let key_button = Input::new(peripherals.GPIO1, InputConfig::default());
+    let mut was_key_pressed = false;
 
-    // for inspiration have a look at the examples at https://github.com/esp-rs/esp-hal/tree/esp-hal-v1.2.2/examples
+    let mut last_hello = Instant::now();
+
+    loop {
+        let is_key_pressed = key_button.is_low();
+
+        match (is_key_pressed, was_key_pressed) {
+            (true, false) => info!("KEY was pressed"),
+            (false, true) => info!("KEY was released"),
+            (_, _) => {}
+        }
+
+        was_key_pressed = is_key_pressed;
+
+        if last_hello.elapsed() >= Duration::from_millis(500) {
+            info!("Hello world!");
+            last_hello = Instant::now();
+        }
+    }
 }
