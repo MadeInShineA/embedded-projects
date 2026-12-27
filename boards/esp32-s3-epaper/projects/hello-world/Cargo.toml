@@ -4,10 +4,6 @@ edition.workspace = true
 version.workspace = true
 rust-version.workspace = true
 
-[[bin]]
-name = "hello-world"
-path = "./src/bin/main.rs"
-
 [dependencies]
 esp-hal.workspace = true
 esp-bootloader-esp-idf.workspace = true
