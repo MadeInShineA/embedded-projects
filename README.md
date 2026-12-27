@@ -34,3 +34,7 @@ cargo run -p <project>
 ## License
 
 This repository is licensed under the [MIT NON-AI License](LICENSE): the MIT License, plus a ban on using the code to train or improve machine learning models, or including it in a training dataset.
+
+## AI usage
+
+AI is used to answer questions (hardware, design choices, ...) and to reword documentation. The code is completly written by me.
